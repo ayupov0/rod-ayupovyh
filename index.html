@@ -4,24 +4,26 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prata&family=Golos+Text:wght@400;500;600&family=PT+Mono&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Golos+Text:wght@400;500;600;700&family=PT+Mono&display=swap">
 <style>
 /* Layout: a header, then the tree as a wide scrollable sheet of generations; a person's card opens a side panel (bottom sheet on phones); below — people by generation, relatives, sources. */
 :root {
-  --bg: #EDF1EF;
-  --sheet: #F8FAF9;
+  --bg: #F4EFE6;
+  --sheet: #FAF6EF;
   --card: #FFFFFF;
-  --ink: #1C2826;
-  --muted: #5B6967;
-  --line: #B7C3BF;
+  --ink: #1E2624;
+  --muted: #5E6763;
+  --line: #CFC5B4;
   --accent: #1D6A5A;
-  --accent-soft: #D7E8E2;
+  --accent-soft: #DDEBE4;
   --seal: #A9771F;
   --seal-soft: #F3E6CC;
   --plum: #7B3D5D;
   --blue: #2E5C88;
   --shadow: 0 1px 2px rgba(20, 40, 36, .08), 0 4px 14px rgba(20, 40, 36, .06);
-  --f-display: "Prata", "PT Serif", Georgia, serif;
+  --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%231D6A5A' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M80 112V84'/%3E%3Cpath d='M80 84c-8-8-8-22 0-32 8 10 8 24 0 32z'/%3E%3Cpath d='M80 84c-12 0-20-9-20-22 7 2 14 9 20 22z'/%3E%3Cpath d='M80 84c12 0 20-9 20-22-7 2-14 9-20 22z'/%3E%3Cpath d='M80 106c-9-2-16-9-18-18 9 1 15 8 18 18z'/%3E%3Cpath d='M80 106c9-2 16-9 18-18-9 1-15 8-18 18z'/%3E%3Cpath d='M80 52v-8'/%3E%3Ccircle cx='80' cy='41' r='2.2'/%3E%3Cg id='r'%3E%3Ccircle cx='0' cy='0' r='5'/%3E%3Cpath d='M0-5c-4-6-4-12 0-16 4 4 4 10 0 16zM0 5c-4 6-4 12 0 16 4-4 4-10 0-16zM-5 0c-6-4-12-4-16 0 4 4 10 4 16 0zM5 0c6-4 12-4 16 0-4 4-10 4-16 0z'/%3E%3C/g%3E%3Cuse href='%23r' x='160'/%3E%3Cuse href='%23r' y='160'/%3E%3Cuse href='%23r' x='160' y='160'/%3E%3Cpath d='M80 0l5 7-5 7-5-7zM80 160l5-7-5-7-5 7zM0 80l7 5 7-5-7-5zM160 80l-7 5-7-5 7-5z'/%3E%3Cpath d='M30 30c6 2 10 6 12 12M130 30c-6 2-10 6-12 12M30 130c6-2 10-6 12-12M130 130c-6-2-10-6-12-12'/%3E%3C/g%3E%3C/svg%3E");
+  --pattern-op: .10;
+  --f-display: "Lora", "PT Serif", Georgia, serif;
   --f-body: "Golos Text", "Segoe UI", system-ui, -apple-system, sans-serif;
   --f-mono: "PT Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
@@ -30,10 +32,12 @@
     --bg: #121918; --sheet: #172120; --card: #1D2928; --ink: #E4ECE9; --muted: #98A8A4; --line: #3A4B48;
     --accent: #63C3AB; --accent-soft: #1F3A34; --seal: #E2B45E; --seal-soft: #3A2F1A; --plum: #D08FB0; --blue: #86ADD8;
     --shadow: 0 1px 2px rgba(0,0,0,.4), 0 4px 14px rgba(0,0,0,.25);
+    --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%2363C3AB' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M80 112V84'/%3E%3Cpath d='M80 84c-8-8-8-22 0-32 8 10 8 24 0 32z'/%3E%3Cpath d='M80 84c-12 0-20-9-20-22 7 2 14 9 20 22z'/%3E%3Cpath d='M80 84c12 0 20-9 20-22-7 2-14 9-20 22z'/%3E%3Cpath d='M80 106c-9-2-16-9-18-18 9 1 15 8 18 18z'/%3E%3Cpath d='M80 106c9-2 16-9 18-18-9 1-15 8-18 18z'/%3E%3Cpath d='M80 52v-8'/%3E%3Ccircle cx='80' cy='41' r='2.2'/%3E%3Cg id='r'%3E%3Ccircle cx='0' cy='0' r='5'/%3E%3Cpath d='M0-5c-4-6-4-12 0-16 4 4 4 10 0 16zM0 5c-4 6-4 12 0 16 4-4 4-10 0-16zM-5 0c-6-4-12-4-16 0 4 4 10 4 16 0zM5 0c6-4 12-4 16 0-4 4-10 4-16 0z'/%3E%3C/g%3E%3Cuse href='%23r' x='160'/%3E%3Cuse href='%23r' y='160'/%3E%3Cuse href='%23r' x='160' y='160'/%3E%3Cpath d='M80 0l5 7-5 7-5-7zM80 160l5-7-5-7-5 7zM0 80l7 5 7-5-7-5zM160 80l-7 5-7-5 7-5z'/%3E%3Cpath d='M30 30c6 2 10 6 12 12M130 30c-6 2-10 6-12 12M30 130c6-2 10-6 12-12M130 130c-6-2-10-6-12-12'/%3E%3C/g%3E%3C/svg%3E"); --pattern-op: .08;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
+  --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%2363C3AB' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M80 112V84'/%3E%3Cpath d='M80 84c-8-8-8-22 0-32 8 10 8 24 0 32z'/%3E%3Cpath d='M80 84c-12 0-20-9-20-22 7 2 14 9 20 22z'/%3E%3Cpath d='M80 84c12 0 20-9 20-22-7 2-14 9-20 22z'/%3E%3Cpath d='M80 106c-9-2-16-9-18-18 9 1 15 8 18 18z'/%3E%3Cpath d='M80 106c9-2 16-9 18-18-9 1-15 8-18 18z'/%3E%3Cpath d='M80 52v-8'/%3E%3Ccircle cx='80' cy='41' r='2.2'/%3E%3Cg id='r'%3E%3Ccircle cx='0' cy='0' r='5'/%3E%3Cpath d='M0-5c-4-6-4-12 0-16 4 4 4 10 0 16zM0 5c-4 6-4 12 0 16 4-4 4-10 0-16zM-5 0c-6-4-12-4-16 0 4 4 10 4 16 0zM5 0c6-4 12-4 16 0-4 4-10 4-16 0z'/%3E%3C/g%3E%3Cuse href='%23r' x='160'/%3E%3Cuse href='%23r' y='160'/%3E%3Cuse href='%23r' x='160' y='160'/%3E%3Cpath d='M80 0l5 7-5 7-5-7zM80 160l5-7-5-7-5 7zM0 80l7 5 7-5-7-5zM160 80l-7 5-7-5 7-5z'/%3E%3Cpath d='M30 30c6 2 10 6 12 12M130 30c-6 2-10 6-12 12M30 130c6-2 10-6 12-12M130 130c-6-2-10-6-12-12'/%3E%3C/g%3E%3C/svg%3E"); --pattern-op: .08;
   --bg: #121918; --sheet: #172120; --card: #1D2928; --ink: #E4ECE9; --muted: #98A8A4; --line: #3A4B48;
   --accent: #63C3AB; --accent-soft: #1F3A34; --seal: #E2B45E; --seal-soft: #3A2F1A; --plum: #D08FB0; --blue: #86ADD8;
   --shadow: 0 1px 2px rgba(0,0,0,.4), 0 4px 14px rgba(0,0,0,.25);
@@ -301,6 +305,40 @@ body { padding: 0; }
 .acc-body { padding-bottom: 22px; }
 .acc-body[hidden] { display: none; }
 .info footer { margin-top: 24px; }
+
+/* ---- Оформление: узор, крупные карточки ---- */
+.gate, .app .tree-scroll { position: relative; isolation: isolate; }
+.gate::before, .app .tree-box::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: var(--pattern); background-size: 160px 160px; opacity: var(--pattern-op);
+}
+.gate::before { position: fixed; -webkit-mask-image: radial-gradient(ellipse at center, transparent 0, transparent 30%, #000 75%); mask-image: radial-gradient(ellipse at center, transparent 0, transparent 30%, #000 75%); opacity: calc(var(--pattern-op) * 1.6); }
+.app .tree-box { position: relative; isolation: isolate; background: var(--sheet); }
+.app .tree-scroll { background: transparent; }
+.gate-box h1 { font-weight: 600; letter-spacing: .01em; }
+.gate-q { font-weight: 500; }
+.bar-title { font-weight: 600; }
+
+.app .card { width: 182px; height: 138px; padding: 10px 12px 9px; gap: 2px; border-radius: 12px; }
+.app .card .who { font-size: 12.5px; font-weight: 600; color: var(--accent); letter-spacing: .01em; line-height: 1.25; }
+.app .card .nm { font-family: var(--f-body); font-size: 18px; font-weight: 600; line-height: 1.2; letter-spacing: -.005em; }
+.app .card .sn { font-size: 14px; color: var(--muted); line-height: 1.25; }
+.app .card .yr { font-size: 14px; font-weight: 500; }
+.app .card.inf { background: color-mix(in srgb, var(--card) 55%, transparent); }
+.app .card.me { background: var(--accent-soft); }
+.app .card.me .who { color: var(--ink); }
+.app .card .ph { width: 34px; height: 44px; }
+.app .card.has-ph .nm, .app .card.has-ph .who { padding-right: 38px; }
+.app .gen-label { font-size: 12.5px; font-weight: 600; color: var(--muted); background: color-mix(in srgb, var(--sheet) 85%, transparent); padding: 2px 8px; border-radius: 999px; }
+
+.panel h2 { font-weight: 600; font-size: 28px; }
+.panel p { font-size: 16px; line-height: 1.6; }
+.facts li { font-size: 15px; }
+.combo-list .nm { font-family: var(--f-body); font-weight: 600; font-size: 17px; }
+.chip { font-size: 15px; }
+.acc { font-weight: 600; }
+section.block > h2, .info header.top h1 { font-weight: 600; }
+.info { position: relative; }
 
 @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
 </style>
@@ -729,7 +767,7 @@ const F = [
   { p: ["as", "rdm"], c: { mlk: "fam", ibr: "fam" }, m: "fam" }
 ];
 
-const COLW = 180, CW = 162, CH = 112, ROWH = 176, PADX = 160, PADY = 44;
+const COLW = 196, CW = 182, CH = 138, ROWH = 198, PADX = 170, PADY = 48;
 const cx = id => PADX + P[id].col * COLW + CW / 2;
 const rowTop = id => PADY + P[id].row * ROWH;
 const esc = s => String(s).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
@@ -988,9 +1026,9 @@ function setZoom(z) {
   const r = sc.getBoundingClientRect();
   zoomAt(z, r.left + sc.clientWidth / 2, r.top + sc.clientHeight / 2);
 }
-// По высоте всё древо помещается на экран; по горизонтали — к своей карточке
 function fitZoom() {
-  setZoom(Math.min(1, (sc.clientHeight - 2) / parseFloat(treeEl.style.height)));
+  // Открываем крупно, чтобы текст читался; отдалить можно кнопкой «−» или двумя пальцами
+  setZoom(sc.clientWidth < 520 ? 0.85 : 1);
   centerOn(ME);
 }
 function centerOn(id) {
