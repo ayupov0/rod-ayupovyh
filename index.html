@@ -355,6 +355,10 @@ section.block > h2, .info header.top h1 { font-weight: 600; }
 .app .links path, .app .links path.doc, .app .links path.fam, .app .links path.inf { stroke: #8F8574; stroke-dasharray: none; opacity: 1; stroke-width: 1.6; }
 .app .links path.couple { stroke-width: 2.2; }
 
+/* ---- Плюсик «родня» ---- */
+.kin-toggle { position: absolute; z-index: 2; font: inherit; font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 999px; border: 1.5px solid var(--accent); background: var(--card); color: var(--accent); cursor: pointer; white-space: nowrap; box-shadow: var(--shadow); }
+.kin-toggle:hover { background: var(--accent); color: var(--card); }
+
 @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
 </style>
 
@@ -898,6 +902,24 @@ function genLabel(i) {
   return down[-d] || `${-d}-е поколение после вас`;
 }
 
+/* ---------- Родня супругов: свёрнута за плюсиком ---------- */
+let HID = {}, OPEN = new Set(), ANCH = {};
+function computeHidden() {
+  const ids = Object.keys(P);
+  const core = new Set([ME]);
+  ids.forEach(x => { if (blood(ME, x)) core.add(x); });
+  SPO[ME].forEach(sp => { core.add(sp); ids.forEach(x => { if (blood(sp, x)) core.add(x); }); });
+  const shown = new Set(core);
+  core.forEach(x => SPO[x].forEach(y => shown.add(y)));
+  const marriedIn = [...shown].filter(y => !core.has(y));
+  HID = {}; ANCH = {};
+  ids.filter(x => !shown.has(x)).forEach(x => {
+    const a = marriedIn.find(y => blood(y, x)) || marriedIn.find(y => SPO[x].some(z => z === y || blood(y, z)));
+    if (a) { HID[x] = a; (ANCH[a] = ANCH[a] || []).push(x); }
+  });
+}
+const vis = id => !HID[id] || OPEN.has(HID[id]);
+
 /* ---------- Древо ---------- */
 function buildTree() {
   const tree = document.getElementById("tree");
@@ -917,7 +939,9 @@ function buildTree() {
   });
 
   const paths = [];
-  F.forEach(f => {
+  F.forEach(f0 => {
+    const f = { ...f0, p: f0.p.filter(vis), c: Object.fromEntries(Object.entries(f0.c).filter(([k]) => vis(k))) };
+    if (!f.p.length) return;
     let sx, sy;
     if (f.p.length === 2) {
       const [a, b] = f.p;
@@ -938,7 +962,9 @@ function buildTree() {
   });
   svg.innerHTML = paths.map(([pd, cls]) => `<path class="${cls}" d="${pd}"/>`).join("");
 
+  tree.querySelectorAll(".kin-toggle").forEach(e => e.remove());
   Object.entries(P).forEach(([id, p]) => {
+    if (!vis(id)) return;
     const b = document.createElement("button");
     b.type = "button";
     b.className = `card ${p.lvl} br-${p.br}${id === ME ? " me" : ""}${p.photo ? " has-ph" : ""}`;
@@ -954,6 +980,19 @@ function buildTree() {
       ${p.yr || !p.living ? `<span class="yr">${esc(p.yr || "годы неизвестны")}</span>` : ""}`;
     b.addEventListener("click", () => openPerson(id));
     tree.appendChild(b);
+  });
+  Object.entries(ANCH).forEach(([a, list]) => {
+    const t = document.createElement("button");
+    const open = OPEN.has(a);
+    t.type = "button"; t.className = "kin-toggle";
+    t.style.left = (PADX + P[a].col * COLW) + "px";
+    t.style.top = (rowTop(a) - 30) + "px";
+    t.textContent = open ? "− скрыть" : `+ родня ${list.length}`;
+    t.title = open ? "Свернуть родню" : `Показать родню: ${list.map(x => P[x].name).join(", ")}`;
+    t.setAttribute("aria-expanded", String(open));
+    t.setAttribute("aria-label", `${open ? "Свернуть" : "Показать"} родню: ${P[a].name} (${list.length})`);
+    t.addEventListener("click", () => { open ? OPEN.delete(a) : OPEN.add(a); buildTree(); });
+    tree.appendChild(t);
   });
 }
 
@@ -1137,6 +1176,7 @@ function enter(id) {
   if (!P[id]) return;
   ME = id; store.set(id);
   REL = {}; Object.keys(P).forEach(t => { REL[t] = kinLabel(ME, t); });
+  OPEN = new Set(); computeHidden();
   document.getElementById("meName").textContent = `${P[id].name} ${P[id].sur}`.trim();
   buildTree(); buildGens();
   if (location.hash === "#info") history.replaceState(null, "", location.pathname + location.search);
