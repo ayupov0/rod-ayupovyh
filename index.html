@@ -349,6 +349,12 @@ section.block > h2, .info header.top h1 { font-weight: 600; }
 .app .card.has-ph .nm { padding-right: 22px; }
 .stripe { width: 6px; height: 18px; border-radius: 2px; display: inline-block; }
 
+/* ---- Единый вид: все карточки одинаковые, линии сплошные ---- */
+.app .card, .app .card.doc, .app .card.fam, .app .card.inf { border: 1.5px solid var(--line); border-style: solid; background: var(--card); box-shadow: var(--shadow); }
+.app .card.me { background: var(--accent-soft); border: 2px solid var(--accent); }
+.app .links path, .app .links path.doc, .app .links path.fam, .app .links path.inf { stroke: #8F8574; stroke-dasharray: none; opacity: 1; stroke-width: 1.6; }
+.app .links path.couple { stroke-width: 2.2; }
+
 @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
 </style>
 
@@ -426,13 +432,8 @@ section.block > h2, .info header.top h1 { font-weight: 600; }
 
   <section class="block" id="howto">
     <h2>Как читать древо</h2>
-    <p class="sub">Нажмите на человека в древе, чтобы прочитать, что о нём известно. Подписи на карточках — кем человек приходится вам. Цветная полоска слева показывает ветвь рода: зелёная — Аюповы, сиреневая — Утякаевы, синяя — Файзулины; у остальных полоски нет. Древо можно двигать пальцем, а приближать — двумя пальцами или кнопками + и −.</p>
+    <p class="sub">Нажмите на человека в древе, чтобы прочитать, что о нём известно и откуда это известно (документ или рассказ семьи). Подписи на карточках — кем человек приходится вам. Цветная полоска слева показывает ветвь рода: зелёная — Аюповы, сиреневая — Утякаевы, синяя — Файзулины; у остальных полоски нет. Древо можно двигать пальцем, а приближать — двумя пальцами или кнопками + и −.</p>
     <div class="legend" aria-label="Обозначения">
-      <span><i class="sw doc"></i>есть документ</span>
-      <span><i class="sw fam"></i>со слов семьи</span>
-      <span><i class="sw inf"></i>известен по отчеству детей</span>
-      <span><i class="ln"></i>связь по документам</span>
-      <span><i class="ln fam"></i>связь со слов семьи</span>
       <span><i class="stripe b-ayup"></i>Аюповы</span>
       <span><i class="stripe b-utyak"></i>Утякаевы</span>
       <span><i class="stripe b-fayz"></i>Файзулины</span>
